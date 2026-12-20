@@ -3,8 +3,8 @@ from django.db.models import Index
 
 
 class Category(models.Model):
-    external_id = models.PositiveBigIntegerField(unique=True, null=True)
-    name = models.CharField(max_length=100)
+    external_id = models.BigIntegerField(unique=True, null=True)
+    name = models.CharField(max_length=100, blank=True)
 
     def __str__(self) -> str:
         return self.name
@@ -16,10 +16,15 @@ class Pet(models.Model):
         PENDING = "pending", "Pending"
         SOLD = "sold", "Sold"
 
-    external_id = models.PositiveBigIntegerField(unique=True)
-    name = models.CharField(max_length=100)
+    external_id = models.DecimalField(max_digits=20, decimal_places=0, unique=True, null=True)
+    name = models.CharField(max_length=100, blank=True)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="pets")
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.AVAILABLE)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.AVAILABLE,
+        blank=True,
+    )
     synced_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -44,8 +49,8 @@ class PetPhoto(models.Model):
 
 
 class PetTag(models.Model):
-    external_id = models.PositiveBigIntegerField()
-    name = models.CharField(max_length=100)
+    external_id = models.BigIntegerField(null=True)
+    name = models.CharField(max_length=100, blank=True)
     pets = models.ManyToManyField(Pet, related_name="tags")
 
     class Meta:

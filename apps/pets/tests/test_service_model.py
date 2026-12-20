@@ -27,3 +27,21 @@ def test_synchronize_pet_with_category_without_id_and_tags() -> None:
     assert str(pet) == "Milo"
     assert str(pet.category) == "Cats"
     assert synchronize_pet(payload).external_id == 44
+
+
+@pytest.mark.django_db
+def test_synchronize_pet_without_external_id() -> None:
+    payload = PetPayload(
+        external_id=None,
+        name="",
+        category=CategoryPayload(external_id=None, name=""),
+        photo_urls=(),
+        tags=(),
+        status="available",
+    )
+
+    pet = synchronize_pet(payload)
+
+    assert pet.external_id is None
+    assert pet.name == ""
+    assert pet.category.name == ""

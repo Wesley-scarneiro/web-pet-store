@@ -15,7 +15,7 @@ class TagPayload:
 
 @dataclass(frozen=True)
 class PetPayload:
-    external_id: int
+    external_id: int | None
     name: str
     category: CategoryPayload
     photo_urls: tuple[str, ...]

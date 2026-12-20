@@ -34,7 +34,7 @@ Representa a categoria de um pet.
 
 Representa um registro sincronizado com a Petstore.
 
-- `external_id`: identificador positivo unico
+- `external_id`: identificador externo positivo unico, com suporte a valores unsigned de 64 bits
 - `name`: nome do pet, ate 100 caracteres
 - `category`: relacao com `Category`
 - `status`: `available`, `pending` ou `sold`
@@ -93,6 +93,10 @@ Endpoints externos utilizados:
 - `GET /pet/findByStatus?status=<status>`
 - `GET /pet/<id>`
 
+Os registros da Petstore com formato incompleto nao sao descartados. Campos
+nao identificaveis sao normalizados como vazio ou nulo, inclusive nome, categoria,
+status, fotos e etiquetas. Fotos sao armazenadas apenas quando usam uma URL HTTP ou HTTPS valida.
+
 Os mutadores POST, PUT, DELETE e upload nao fazem parte da entrega P1, mas
 estao previstos no plano e nas tarefas das historias P2-P4.
 
@@ -126,8 +130,10 @@ de versao.
 Com o servidor ativo:
 
 ```text
-http://127.0.0.1:8000/pets/
+http://127.0.0.1:8000/
 ```
+
+A rota raiz redireciona automaticamente para `http://127.0.0.1:8000/pets/`.
 
 Na pagina:
 

@@ -4,10 +4,10 @@
 
 | Field | Type | Rules |
 |-------|------|-------|
-| `external_id` | 64-bit integer | Unique; required; Petstore identifier |
-| `name` | string | 1-100 characters; required |
-| `category` | foreign key | Required |
-| `status` | enum | `available`, `pending`, or `sold`; required |
+| `external_id` | 64-bit unsigned-compatible decimal | Unique; required; Petstore identifier |
+| `name` | string | 0-100 characters; missing or invalid values are stored as empty |
+| `category` | foreign key | Optional representation; missing category uses an empty name |
+| `status` | enum | `available`, `pending`, or `sold`, or empty when it cannot be inferred |
 | `synced_at` | datetime | Set after each successful Petstore synchronization |
 
 - Reject whitespace-only names.
@@ -26,8 +26,8 @@ State transitions:
 
 | Field | Type | Rules |
 |-------|------|-------|
-| `external_id` | 64-bit integer | Unique when supplied; nullable |
-| `name` | string | 1-100 characters; required |
+| `external_id` | 64-bit signed integer | Unique when supplied; nullable |
+| `name` | string | 0-100 characters; missing or invalid values are stored as empty |
 
 ## PetPhoto
 
@@ -41,7 +41,7 @@ State transitions:
 
 | Field | Type | Rules |
 |-------|------|-------|
-| `external_id` | 64-bit integer | Unique within the tag set |
+| `external_id` | 64-bit signed integer | Unique within the tag set |
 | `name` | string | 1-100 characters |
 
 Pet and PetTag have a many-to-many relationship. Tags are retained for Petstore API fidelity

@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Sequence
+from urllib.parse import urlsplit
 
 import httpx
 from django.conf import settings
@@ -38,7 +39,7 @@ class PetstoreClient:
         payload = response
         if not isinstance(payload, list):
             raise PetstoreValidationError("The Petstore response was not a list")
-        return tuple(self._parse_pet(item) for item in payload)
+        return tuple(self._parse_pet(item, default_status=status) for item in payload)
 
     def find_by_id(self, external_id: int) -> PetPayload:
         if external_id < 1:
@@ -71,9 +72,16 @@ class PetstoreClient:
         except ValueError as exc:
             raise PetstoreValidationError("Petstore returned invalid JSON") from exc
 
-    def _parse_pet(self, payload: object) -> PetPayload:
+    def _parse_pet(self, payload: object, default_status: str | None = None) -> PetPayload:
         if not isinstance(payload, dict):
-            raise PetstoreValidationError("Pet payload must be an object")
+            return PetPayload(
+                external_id=None,
+                name="",
+                category=CategoryPayload(None, ""),
+                photo_urls=(),
+                tags=(),
+                status=default_status or "",
+            )
         external_id = payload.get("id")
         name = payload.get("name")
         category = payload.get("category")
@@ -81,46 +89,63 @@ class PetstoreClient:
         photo_urls = payload.get("photoUrls")
         tags = payload.get("tags", [])
 
-        if not isinstance(external_id, int) or external_id < 1:
-            raise PetstoreValidationError("Pet id is invalid")
-        if not isinstance(name, str) or not name.strip() or len(name) > 100:
-            raise PetstoreValidationError("Pet name is invalid")
-        if not isinstance(category, dict):
-            raise PetstoreValidationError("Pet category is invalid")
-        category_name = category.get("name")
-        if (
-            not isinstance(category_name, str)
-            or not category_name.strip()
-            or len(category_name) > 100
-        ):
-            raise PetstoreValidationError("Pet category name is invalid")
-        category_id = category.get("id")
-        if category_id is not None and not isinstance(category_id, int):
-            raise PetstoreValidationError("Pet category id is invalid")
-        if status not in {"available", "pending", "sold"}:
-            raise PetstoreValidationError("Pet status is invalid")
-        if not isinstance(photo_urls, list) or not all(isinstance(url, str) for url in photo_urls):
-            raise PetstoreValidationError("Pet photo URLs are invalid")
-        if not isinstance(tags, list):
-            raise PetstoreValidationError("Pet tags are invalid")
+        normalized_external_id = (
+            external_id
+            if isinstance(external_id, int) and 1 <= external_id <= 18446744073709551615
+            else None
+        )
+        normalized_name = name.strip()[:100] if isinstance(name, str) else ""
+
+        if isinstance(category, dict):
+            category_name = category.get("name")
+            category_id = category.get("id")
+            normalized_category_name = (
+                category_name.strip()[:100] if isinstance(category_name, str) else ""
+            )
+            normalized_category_id = (
+                category_id
+                if isinstance(category_id, int) and -(2**63) <= category_id < 2**63
+                else None
+            )
+        else:
+            normalized_category_name = ""
+            normalized_category_id = None
+
+        normalized_status = (
+            status if status in {"available", "pending", "sold"} else (default_status or "")
+        )
+        normalized_photo_urls = photo_urls if isinstance(photo_urls, list) else []
+        normalized_tags = tags if isinstance(tags, list) else []
 
         tag_payloads: list[TagPayload] = []
-        for tag in tags:
+        for tag in normalized_tags:
             if not isinstance(tag, dict):
-                raise PetstoreValidationError("Pet tag is invalid")
+                tag_payloads.append(TagPayload(None, ""))
+                continue
             tag_name = tag.get("name")
             tag_id = tag.get("id")
-            if not isinstance(tag_name, str) or not tag_name.strip() or len(tag_name) > 100:
-                raise PetstoreValidationError("Pet tag name is invalid")
-            if tag_id is not None and not isinstance(tag_id, int):
-                raise PetstoreValidationError("Pet tag id is invalid")
-            tag_payloads.append(TagPayload(tag_id, tag_name))
+            normalized_tag_name = tag_name.strip()[:100] if isinstance(tag_name, str) else ""
+            normalized_tag_id = (
+                tag_id if isinstance(tag_id, int) and -(2**63) <= tag_id < 2**63 else None
+            )
+            tag_payloads.append(TagPayload(normalized_tag_id, normalized_tag_name))
+
+        valid_photo_urls = tuple(
+            url
+            for url in normalized_photo_urls
+            if isinstance(url, str)
+            and url.startswith(("http://", "https://"))
+            and bool(urlsplit(url).netloc)
+        )
 
         return PetPayload(
-            external_id=external_id,
-            name=name.strip(),
-            category=CategoryPayload(category_id, category_name.strip()),
-            photo_urls=tuple(photo_urls),
+            external_id=normalized_external_id,
+            name=normalized_name,
+            category=CategoryPayload(
+                normalized_category_id,
+                normalized_category_name,
+            ),
+            photo_urls=valid_photo_urls,
             tags=tuple(tag_payloads),
-            status=status,
+            status=normalized_status,
         )

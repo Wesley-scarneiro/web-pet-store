@@ -22,14 +22,23 @@ def synchronize_pet(payload: PetPayload) -> Pet:
             name=payload.category.name,
         )
 
-    pet, _ = Pet.objects.update_or_create(
-        external_id=payload.external_id,
-        defaults={
-            "name": payload.name,
-            "category": category,
-            "status": payload.status,
-        },
-    )
+    pet_defaults = {
+        "name": payload.name,
+        "category": category,
+        "status": payload.status,
+    }
+    if payload.external_id is not None:
+        pet, _ = Pet.objects.update_or_create(
+            external_id=payload.external_id,
+            defaults=pet_defaults,
+        )
+    else:
+        pet, _ = Pet.objects.update_or_create(
+            name=payload.name,
+            category=category,
+            status=payload.status,
+            defaults=pet_defaults,
+        )
 
     pet.photos.all().delete()
     PetPhoto.objects.bulk_create(
