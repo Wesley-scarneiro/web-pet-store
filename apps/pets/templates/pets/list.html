@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Pets{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Catálogo de Pets</h1>
+<form class="row g-2 mb-4" hx-get="{% url 'pets:list' %}" hx-target="#pet-catalog"
+      hx-push-url="true" hx-trigger="change">
+    <div class="col-md-4">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+            {% for option in statuses %}
+            <option value="{{ option }}" {% if status == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+<form class="row g-2 mb-4" hx-get="{% url 'pets:search' %}" hx-target="#pet-catalog"
+      hx-push-url="true">
+    <div class="col-md-4">
+        <label class="form-label" for="pet-id">Buscar por ID</label>
+        <input class="form-control" id="pet-id" name="id" inputmode="numeric" required>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary" type="submit">Buscar</button>
+    </div>
+</form>
+<section id="pet-catalog" aria-live="polite">
+    {% include "pets/partials/_pet_list.html" %}
+</section>
+<div class="htmx-indicator alert alert-secondary" role="status">Carregando pets...</div>
+{% endblock %}

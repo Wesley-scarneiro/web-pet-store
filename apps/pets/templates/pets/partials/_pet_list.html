@@ -1,0 +1,49 @@
+{% if page.object_list %}
+<div class="row g-3">
+    {% for pet in page.object_list %}
+    <div class="col-md-4">
+        <article class="card h-100">
+            {% if pet.photos.all.0 %}
+            <img class="card-img-top" src="{{ pet.photos.all.0.url }}" alt="Foto de {{ pet.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ pet.name }}</h2>
+                <p class="card-text"><strong>Categoria:</strong> {{ pet.category.name }}</p>
+                <p class="card-text"><strong>Status:</strong> {{ pet.get_status_display }}</p>
+                <ul class="list-unstyled">
+                    {% for photo in pet.photos.all %}
+                    <li><a href="{{ photo.url }}" target="_blank" rel="noopener">Foto {{ forloop.counter }}</a></li>
+                    {% empty %}
+                    <li>Sem fotos cadastradas</li>
+                    {% endfor %}
+                </ul>
+                <a class="btn btn-outline-primary" href="{% url 'pets:detail' pet.external_id %}"
+                   hx-get="{% url 'pets:detail' pet.external_id %}" hx-target="#pet-catalog"
+                   hx-push-url="true">Ver detalhes</a>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+<nav class="mt-4" aria-label="Paginação do catálogo">
+    <ul class="pagination">
+        {% if page.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?status={{ status }}&page={{ page.previous_page_number }}"
+               hx-get="?status={{ status }}&page={{ page.previous_page_number }}"
+               hx-target="#pet-catalog" hx-push-url="true">Anterior</a>
+        </li>
+        {% endif %}
+        <li class="page-item active"><span class="page-link">{{ page.number }}</span></li>
+        {% if page.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?status={{ status }}&page={{ page.next_page_number }}"
+               hx-get="?status={{ status }}&page={{ page.next_page_number }}"
+               hx-target="#pet-catalog" hx-push-url="true">Próxima</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% else %}
+<div class="alert alert-info">Nenhum pet encontrado para este status.</div>
+{% endif %}

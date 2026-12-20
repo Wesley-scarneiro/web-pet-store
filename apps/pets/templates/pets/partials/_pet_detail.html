@@ -1,0 +1,17 @@
+<article class="card">
+    <div class="card-body">
+        <h1 class="h3">{{ pet.name }}</h1>
+        <p><strong>ID:</strong> {{ pet.external_id }}</p>
+        <p><strong>Categoria:</strong> {{ pet.category.name }}</p>
+        <p><strong>Status:</strong> {{ pet.get_status_display }}</p>
+        <h2 class="h5">Fotos</h2>
+        <ul>
+            {% for photo in pet.photos.all %}
+            <li><a href="{{ photo.url }}" target="_blank" rel="noopener">{{ photo.url }}</a></li>
+            {% empty %}
+            <li>Sem fotos cadastradas</li>
+            {% endfor %}
+        </ul>
+        <a class="btn btn-secondary" href="{% url 'pets:list' %}">Voltar ao catálogo</a>
+    </div>
+</article>

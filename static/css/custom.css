@@ -1,0 +1,17 @@
+:root {
+    --bs-primary: #2563a8;
+    --bs-primary-rgb: 37, 99, 168;
+}
+
+.card-img-top {
+    max-height: 220px;
+    object-fit: cover;
+}
+
+.htmx-indicator {
+    display: none;
+}
+
+.htmx-request .htmx-indicator {
+    display: block;
+}

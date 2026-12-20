@@ -18,17 +18,17 @@ tested, and delivered independently.
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Initialize Python 3.13+ project dependencies with uv in `pyproject.toml`
-- [ ] T002 [P] Create Django project structure for `config/` and `apps/pets/` per `plan.md`
-- [ ] T003 [P] Configure Ruff, mypy, django-stubs, pytest-django, factory_boy, and pre-commit in `pyproject.toml`
+- [X] T001 Initialize Python 3.13+ project dependencies with uv in `pyproject.toml`
+- [X] T002 [P] Create Django project structure for `config/` and `apps/pets/` per `plan.md`
+- [X] T003 [P] Configure Ruff, mypy, django-stubs, pytest-django, factory_boy, and pre-commit in `pyproject.toml`
 - [ ] T004 [P] Configure Django settings for base, development, and production in `config/settings/`
-- [ ] T005 [P] Configure django-environ variables and `.env.example` in `config/settings/`
-- [ ] T006 [P] Configure WhiteNoise, Django messages, and static directories in `config/settings/`
+- [X] T005 [P] Configure django-environ variables and `.env.example` in `config/settings/`
+- [X] T006 [P] Configure WhiteNoise, Django messages, and static directories in `config/settings/`
 - [ ] T007 [P] Create base templates and global partials in `templates/base.html` and `templates/partials/`
-- [ ] T008 [P] Add fixed Bootstrap 5.3 and HTMX vendor assets and custom CSS in `static/css/custom.css`
+- [X] T008 [P] Add fixed Bootstrap 5.3 and HTMX vendor assets and custom CSS in `static/css/custom.css`
 - [ ] T009 [P] Add Alpine.js and local JavaScript bootstrap in `static/js/`
 - [ ] T010 [P] Add Docker, Gunicorn, and Caddy/Nginx deployment configuration in `Dockerfile` and `deploy/`
-- [ ] T011 [P] Configure test settings and pytest discovery in `pytest.ini` and `config/settings/test.py`
+- [X] T011 [P] Configure test settings and pytest discovery in `pytest.ini` and `config/settings/test.py`
 
 ---
 
@@ -38,21 +38,21 @@ tested, and delivered independently.
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T012 Add Petstore environment configuration and base URL in `config/settings/base.py`
-- [ ] T013 [P] Define typed Petstore request/response models and domain exceptions in `apps/pets/adapters/models.py`
-- [ ] T014 [P] Implement the Petstore HTTP client with timeout, validation, and logging in `apps/pets/adapters/petstore.py`
+- [X] T012 Add Petstore environment configuration and base URL in `config/settings/base.py`
+- [X] T013 [P] Define typed Petstore request/response models and domain exceptions in `apps/pets/adapters/models.py`
+- [X] T014 [P] Implement the Petstore HTTP client with timeout, validation, and logging in `apps/pets/adapters/petstore.py`
 - [ ] T015 [P] Add structured request and exception logging middleware in `config/middleware.py`
 - [ ] T016 [P] Configure django-allauth and staff authorization helpers in `config/settings/base.py` and `apps/pets/permissions.py`
-- [ ] T017 [P] Create Category and Pet entities in `apps/pets/models.py` with fields from `data-model.md`:
+- [X] T017 [P] Create Category and Pet entities in `apps/pets/models.py` with fields from `data-model.md`:
   - `Pet.external_id`, `Pet.name`, `Pet.category`, `Pet.status`, and `Pet.synced_at`
   - `Category.external_id` and `Category.name`
-- [ ] T018 [P] Create PetPhoto and PetTag entities in `apps/pets/models.py` with fields from `data-model.md`:
+- [X] T018 [P] Create PetPhoto and PetTag entities in `apps/pets/models.py` with fields from `data-model.md`:
   - `PetPhoto.pet`, `PetPhoto.url`, and `PetPhoto.position`
   - `PetTag.external_id` and `PetTag.name`
-- [ ] T019 Create migrations and add the indexes from `data-model.md` in `apps/pets/migrations/`
+- [X] T019 Create migrations and add the indexes from `data-model.md` in `apps/pets/migrations/`
 - [ ] T020 [P] Implement base forms for pet category, name, status, and photo values in `apps/pets/forms.py`
 - [ ] T021 [P] Add reusable list, detail, form, empty, toast, and modal partial templates in `apps/pets/templates/pets/`
-- [ ] T022 [P] Register the pets app and routes in `apps/pets/apps.py`, `apps/pets/urls.py`, and `config/urls.py`
+- [X] T022 [P] Register the pets app and routes in `apps/pets/apps.py`, `apps/pets/urls.py`, and `config/urls.py`
 - [ ] T023 [P] Add shared Petstore and Django factories in `apps/pets/tests/factories.py`
 - [ ] T024 [P] Add 99% coverage configuration and enforce it in `pyproject.toml` and `.github/workflows/`
 - [ ] T025 [P] Add contract fixtures for Petstore success and failure payloads in `apps/pets/tests/fixtures/`
@@ -70,22 +70,22 @@ and status; search by ID returns the expected pet and unknown IDs return a not-f
 
 ### Tests for User Story 1
 
-- [ ] T026 [P] [US1] Add Petstore find-by-status and find-by-ID contract tests in `apps/pets/tests/test_petstore_contract.py`
-- [ ] T027 [P] [US1] Add catalog list, status filter, ID search, and not-found integration tests in `apps/pets/tests/test_catalog.py`
-- [ ] T028 [P] [US1] Add selector unit tests for 1,000-pet pagination and no-N+1 query behavior in `apps/pets/tests/test_selectors.py`
+- [X] T026 [P] [US1] Add Petstore find-by-status and find-by-ID contract tests in `apps/pets/tests/test_petstore_contract.py`
+- [X] T027 [P] [US1] Add catalog list, status filter, ID search, and not-found integration tests in `apps/pets/tests/test_catalog.py`
+- [X] T028 [P] [US1] Add selector unit tests for 1,000-pet pagination and no-N+1 query behavior in `apps/pets/tests/test_selectors.py`
 
 ### Implementation for User Story 1
 
-- [ ] T029 [P] [US1] Implement catalog and detail selectors in `apps/pets/selectors.py`, including
+- [X] T029 [P] [US1] Implement catalog and detail selectors in `apps/pets/selectors.py`, including
   `Pet.status`, `Pet.category`, and `PetPhoto.url` references from `data-model.md`
-- [ ] T030 [P] [US1] Implement find-by-status and find-by-ID adapter methods in `apps/pets/adapters/petstore.py`
-- [ ] T031 [US1] Implement synchronization service for remote Pet payloads in `apps/pets/services.py`
-- [ ] T032 [US1] Implement list, filter, detail, and ID-search views in `apps/pets/views.py`
-- [ ] T033 [P] [US1] Add full catalog and detail templates in `apps/pets/templates/pets/list.html` and `apps/pets/templates/pets/detail.html`
-- [ ] T034 [P] [US1] Add HTMX list, pagination, filter, and empty-state partials in `apps/pets/templates/pets/partials/`
-- [ ] T035 [US1] Add safe not-found, remote-failure, and loading states in `apps/pets/views.py` and `apps/pets/templates/pets/partials/`
-- [ ] T036 [US1] Add catalog routes for list, status filter, detail, and search in `apps/pets/urls.py`
-- [ ] T037 [US1] Add request, query, and adapter logs for US1 operations in `apps/pets/selectors.py` and `apps/pets/adapters/petstore.py`
+- [X] T030 [P] [US1] Implement find-by-status and find-by-ID adapter methods in `apps/pets/adapters/petstore.py`
+- [X] T031 [US1] Implement synchronization service for remote Pet payloads in `apps/pets/services.py`
+- [X] T032 [US1] Implement list, filter, detail, and ID-search views in `apps/pets/views.py`
+- [X] T033 [P] [US1] Add full catalog and detail templates in `apps/pets/templates/pets/list.html` and `apps/pets/templates/pets/detail.html`
+- [X] T034 [P] [US1] Add HTMX list, pagination, filter, and empty-state partials in `apps/pets/templates/pets/partials/`
+- [X] T035 [US1] Add safe not-found, remote-failure, and loading states in `apps/pets/views.py` and `apps/pets/templates/pets/partials/`
+- [X] T036 [US1] Add catalog routes for list, status filter, detail, and search in `apps/pets/urls.py`
+- [X] T037 [US1] Add request, query, and adapter logs for US1 operations in `apps/pets/selectors.py` and `apps/pets/adapters/petstore.py`
 
 **Checkpoint**: User Story 1 is independently functional and demonstrates the MVP.
 
