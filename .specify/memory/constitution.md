@@ -1,14 +1,15 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.1 -> 1.0.0
+- Version change: 1.0.0 -> 1.1.0
 - Modified principles: none
-- Modified governance metadata: ratification date completed
+- Modified governance metadata: none
 - Added sections:
   - I. Secure and Modern API Implementation
   - II. Security and Input Protection
   - III. Performance and Scalability
   - IV. Code Quality, Language, and Testing
   - V. Observability and Log Compliance
+  - VI. Documentation Mirroring
   - Technology and Security Standards
   - Development and Quality Workflow
 - Removed sections: none
@@ -66,6 +67,15 @@ correlation identifiers and relevant operation context without secrets, credenti
 data, or implementation details intended to remain private. Logging MUST use structured,
 machine-readable practices compatible with Datadog, Dynatrace, and AWS CloudWatch.
 
+### VI. Documentation Mirroring
+
+The repository root `README.md` MUST remain accurate, complete, and synchronized with the
+current implementation. It MUST mirror project specifications, architectural decisions,
+domain objects, dependencies, technology choices, setup instructions, validation commands,
+and known implementation status. Any change to requirements, architecture, stack, domain
+models, public interfaces, or operational procedures MUST include the corresponding README
+and specification updates. Pull requests MUST verify documentation alignment before approval.
+
 ## Technology and Security Standards
 
 API integrations MUST use the platform's supported HTTP client or an equivalent
@@ -105,4 +115,4 @@ quality, source and user-facing language, and structured observability before re
 Unresolved compliance gaps MUST block approval until remediated or formally documented
 with an approved migration plan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
+**Version**: 1.1.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
